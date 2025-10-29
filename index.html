@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Xasanboy Matvafaev | Frontend Dasturchi</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Arial', sans-serif;
+            background: #f4f4f4;
+            color: #333;
+            overflow-x: hidden;
+        }
+        header {
+            background: #2c3e50;
+            color: white;
+            padding: 60px 20px;
+            text-align: center;
+            position: relative;
+            animation: fadeIn 1.5s ease-out;
+        }
+        header h1 {
+            margin: 0;
+            font-size: 3em;
+            animation: slideInLeft 1s ease-out;
+        }
+        nav {
+            text-align: center;
+            margin-top: 20px;
+        }
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin: 0 20px;
+            font-size: 1.1em;
+            position: relative;
+            transition: color 0.3s;
+        }
+        nav a:hover {
+            color: #3498db;
+        }
+        nav a::before {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 2px;
+            background: #3498db;
+            bottom: -5px;
+            left: 0;
+            transform: scaleX(0);
+            transform-origin: right;
+            transition: transform 0.3s ease;
+        }
+        nav a:hover::before {
+            transform: scaleX(1);
+            transform-origin: left;
+        }
+
+        .dark-mode-toggle {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            cursor: pointer;
+            font-size: 1.5em;
+            color: white;
+            background: #34495e;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 5px;
+        }
+
+        section {
+            padding: 60px 20px;
+        }
+
+        .about, .projects, .contact {
+            max-width: 1000px;
+            margin: auto;
+        }
+
+        .about h2, .projects h2, .contact h2 {
+            text-align: center;
+            margin-bottom: 40px;
+            font-size: 2.5em;
+            color: #2c3e50;
+            animation: fadeInUp 1.5s ease-out;
+        }
+
+        .about p, .projects p {
+            font-size: 1.2em;
+            line-height: 1.6;
+            text-align: center;
+            animation: fadeIn 2s ease-out;
+        }
+
+        .about ul {
+            font-size: 1.2em;
+            text-align: left;
+            margin: 0 auto;
+            max-width: 600px;
+            list-style-type: disc;
+        }
+
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-top: 20px;
+        }
+
+        .project-card {
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            overflow: hidden;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            cursor: pointer;
+            animation: fadeInUp 2s ease-out;
+        }
+
+        .project-card:hover {
+            transform: scale(1.05);
+            box-shadow: 0 12px 24px rgba(0,0,0,0.1);
+        }
+
+        .project-card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+
+        .project-card:hover img {
+            transform: scale(1.1);
+        }
+
+        .project-card h3 {
+            padding: 15px;
+            margin: 0;
+            background: #f5f5f5;
+            text-align: center;
+            font-size: 1.2em;
+        }
+
+        .contact form {
+            max-width: 600px;
+            margin: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            animation: fadeInUp 2s ease-out;
+        }
+
+        .contact input, .contact textarea {
+            padding: 12px;
+            font-size: 1.1em;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+            transition: border-color 0.3s ease;
+        }
+
+        .contact input:focus, .contact textarea:focus {
+            border-color: #3498db;
+            outline: none;
+        }
+
+        .contact button {
+            padding: 15px;
+            font-size: 1.2em;
+            background: #2c3e50;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background 0.3s ease;
+        }
+
+        .contact button:hover {
+            background: #34495e;
+        }
+
+        footer {
+            text-align: center;
+            padding: 30px;
+            background: #2c3e50;
+            color: white;
+            animation: fadeInUp 1.5s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes slideInLeft {
+            from {
+                transform: translateX(-100%);
+            }
+            to {
+                transform: translateX(0);
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Xasanboy Matvafaev | Frontend Dasturchi</h1>
+        <nav>
+            <a href="#about">Haqida</a>
+            <a href="#projects">Loyihalar</a>
+            <a href="#contact">Bog'lanish</a>
+        </nav>
+        <button class="dark-mode-toggle" onclick="toggleDarkMode()">🌙</button>
+    </header>
+
+    <section id="about" class="about">
+        <h2>Haqida</h2>
+        <p>Salom! Men Xasanboy, 13 yoshdaman, Xiva shahridan. Hozirda IT Parkda frontend dasturchi sifatida o'qib, HTML, CSS, JavaScript, Sass va Bootstrap kabi texnologiyalar yordamida zamonaviy veb-saytlar yarataman. O'zimni doimo yangi texnologiyalarni o'rganishga va loyiha samaradorligini oshirishga intilaman.</p>
+        <p>Frontend dasturchi sifatida maqsadim — foydalanuvchilar uchun intuitiv va interaktiv veb-saytlar yaratishdir. Har bir loyiha mening maqsadimni amalga oshirish uchun yana bir qadammadir. Men hech qachon mukammallikka erishmasam ham, har doim o'zimni yaxshilashga intilaman.</p>
+
+        <h3>Malakalarim:</h3>
+        <ul>
+            <li>HTML5, CSS3, JavaScript</li>
+            <li>Responsive Design & Mobile-First Usullar</li>
+            <li>CSS Preprocessing (Sass)</li>
+            <li>UI/UX Dizayn</li>
+            <li>Version Control (Git, GitHub)</li>
+            <li>Bootstrap va Flexbox</li>
+            <li>API bilan ishlash (RESTful)</li>
+            <li>Veb-saytni optimallashtirish va tezlatish</li>
+        </ul>
+
+        <h3>Ta'limim va tajribam:</h3>
+        <p>Hozirda IT Parkda o'qib, frontend dasturchilik bo'yicha o'z bilimlarimni kengaytirmoqdaman. O'z bilimlarimni amaliyotda qo'llab, ko'plab mustahkam texnologik yechimlar yaratish bilan shug'ullanaman.</p>
+    </section>
+
+    <section id="projects" class="projects">
+        <h2>Loyihalar</h2>
+        <div class="projects-grid">
+            <div class="project-card">
+                <img src="https://via.placeholder.com/400x200" alt="Snake.io">
+                <h3><a href="https://snakeiio.netlify.app" target="_blank">Snake.io</a></h3>
+                <p>Bu loyiha oddiy va foydalanuvchilar uchun qiziqarli bo'lgan Snake o'yinini yaratadi. HTML, CSS va JavaScript yordamida yaratilgan o'yin mobil va desktop platformalarda ham ishlaydi. O'yinning tasvirlari va animatsiyalarni yanada jozibador qilish uchun alohida e'tibor qaratilgan.</p>
+            </div>
+            <div class="project-card">
+                <img src="https://via.placeholder.com/400x200" alt="Calculat">
+                <h3><a href="https://calculatmatvafaevv.netlify.app" target="_blank">Calculat</a></h3>
+                <p>Bu loyiha oddiy kalkulyator yaratish uchun ishlab chiqilgan. JavaScript yordamida barcha hisoblashlar amalga oshiriladi. Shuningdek, foydalanuvchi interfeysi minimalistik va intuitivdir.</p>
+            </div>
+            <div class="project-card">
+                <img src="https://via.placeholder.com/400x200" alt="ItPark Sayti">
+                <h3><a href="https://itparksayt.netlify.app" target="_blank">ItPark Sayti</a></h3>
+                <p>IT Park uchun mo'ljallangan saytdir. Bu sayt foydalanuvchilarga zarur bo'lgan ma'lumotlarni taqdim etadi va interaktiv xizmatlar bilan ta'minlaydi. U zamonaviy dizayn va animatsiyalar yordamida yaratilgan.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="contact">
+        <h2>Bog'lanish</h2>
+        <p>Agar mening ishlashim yoki loyihalarim haqida qo'shimcha ma'lumot olishni istasangiz, quyidagi shaklni to'ldiring yoki meni telefon orqali bog'laning:</p>
+        <form onsubmit="sendMessage(event)">
+            <input type="text" placeholder="Ismingiz" required>
+            <input type="email" placeholder="Email" required>
+            <textarea placeholder="Xabaringiz" rows="5" required></textarea>
+            <button type="submit">Yuborish</button>
+        </form>
+        <h3>Aloqa Ma'lumotlarim</h3>
+        <p><strong>Telefon:</strong> +998771799353</p>
+        <p><strong>Telegram:</strong> <a href="https://t.me/matvafaevv" target="_blank">@matvafaevv</a></p>
+        <p><strong>GitHub:</strong> <a href="https://github.com/xasanboymatvafayev" target="_blank">xasanboymatvafayev</a></p>
+    </section>
+
+    <footer>
+        &copy; 2025 Xasanboy Matvafaev. Barcha huquqlar himoyalangan.
+    </footer>
+
+    <script>
+        function sendMessage(e) {
+            e.preventDefault();
+            alert("Xabaringiz muvaffaqiyatli yuborildi!");
+        }
+
+        function toggleDarkMode() {
+            const body = document.body;
+            const button = document.querySelector('.dark-mode-toggle');
+            body.classList.toggle('dark-mode');
+            if (body.classList.contains('dark-mode')) {
+                body.style.backgroundColor = '#2c3e50';
+                body.style.color = 'white';
+                button.textContent = "🌞";
+            } else {
+                body.style.backgroundColor = '#f4f4f4';
+                body.style.color = '#333';
+                button.textContent = "🌙";
+            }
+        }
+    </script>
+</body>
+</html>
